@@ -30,6 +30,14 @@ jobs:
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Generate Keystore
+        run: |
+          keytool -genkeypair -v -keystore app/android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass android -keypass android -dname "CN=LocalSendTV, OU=TV, O=User, L=City, S=State, C=RU"
+          echo "storePassword=android" > app/android/key.properties
+          echo "keyPassword=android" >> app/android/key.properties
+          echo "keyAlias=upload" >> app/android/key.properties
+          echo "storeFile=upload-keystore.jks" >> app/android/key.properties
+
       - name: Build APK
         working-directory: ./app
         run: |
@@ -41,3 +49,4 @@ jobs:
         with:
           name: localsend-tv-apk
           path: app/build/app/outputs/flutter-apk/*.apk
+
